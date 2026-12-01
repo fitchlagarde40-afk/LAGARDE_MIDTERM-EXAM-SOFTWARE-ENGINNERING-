@@ -1,7 +1,7 @@
 <?php
 require_once 'config.php'; require_login();
 $pastries=(int)db()->query('SELECT COUNT(*) FROM pastries')->fetchColumn();
-$ingredients=(int)db()->query('SELECT COUNT(*) FROM ingredients')->fetchColumn();
+$ingredients=(int)db()->query('SELECT COUNT(*) FROM ingredients WHERE deleted_at IS NULL')->fetchColumn();
 $events=db()->query('SELECT a.*, CONCAT(u.first_name," ",u.last_name) actor FROM audit_logs a JOIN users u ON u.id=a.performed_by ORDER BY a.id DESC LIMIT 8')->fetchAll();
 layout_start('Dashboard'); ?>
 <p class="lead">Welcome, <?= h(user()['first_name']) ?>. Manage your pastry catalogue and see exactly who changed each record.</p><div class="stats"><a class="stat" href="pastries.php"><strong><?= $pastries ?></strong><span>Pastries (Parent)</span></a><a class="stat" href="ingredients.php"><strong><?= $ingredients ?></strong><span>Ingredients (Child)</span></a><a class="stat" href="audit.php"><strong>View</strong><span>Audit History</span></a></div>
